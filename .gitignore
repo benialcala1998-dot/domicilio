@@ -1,1 +1,3 @@
 domicilio.code-workspace
+.venv/
+.vscode/
