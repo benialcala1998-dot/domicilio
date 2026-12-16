@@ -1,39 +1,84 @@
 # La Consulta a domicilio
 
-## De qué va el proyecto
+## Descripción
 
-Análisis de los pedidos a domicilio del bar La Consulta durante septiembre y octubre de 2026.
+Proyecto de análisis de datos de los pedidos a domicilio del bar La Consulta entre el 1 de septiembre y el 15 de noviembre de 2026.
 
-## Datos
+El objetivo es analizar el rendimiento de las plataformas de reparto, la demanda por barrios y los tiempos de entrega para facilitar la toma de decisiones comerciales y operativas.
 
-Los datos proceden de una base de datos MySQL alojada en TiDB Cloud. Se han consultado los pedidos, plataformas, clientes, cartas, líneas de pedido y tiempo meteorológico.
+## Tecnologías
 
-## Limpieza
+- Python
+- Pandas
+- Streamlit
+- MySQL
+- TiDB Cloud
+- Jupyter Notebook
+- Git y GitHub
 
-- Se convirtió el total a número.
-- Se unificaron los formatos de fecha y hora.
-- Los estados y barrios se normalizaron.
-- Se eliminaron pedidos duplicados.
-- Las propinas vacías se rellenaron con cero.
-- Los minutos 0 y 999 se marcaron como huecos.
-- Se añadieron fecha, hora, día, semana, neto y datos meteorológicos.
-- Se separaron los pedidos entregados de los cancelados.
+## Preparación y limpieza de datos
 
-## Hallazgos
+- Conversión de variables numéricas.
+- Unificación de formatos de fecha y hora.
+- Normalización de estados y barrios.
+- Eliminación de pedidos duplicados.
+- Tratamiento de valores ausentes.
+- Incorporación de variables temporales y meteorológicas.
+- Separación de pedidos entregados y cancelados.
 
-- Se entregaron 1.303 pedidos y se facturaron 27.880,60 € sin propinas.
-- Teléfono tiene el neto medio más alto: 17,73 € por pedido.
-- Rayo gestiona el mayor volumen, con 607 pedidos, frente a 400 de Mordisco y 296 de Teléfono.
-- Chamberí concentra 484 pedidos entregados.
+## Principales resultados
 
-## Recomendación
+- 1.303 pedidos analizados.
+- 20.789,18 € de importe neto acumulado.
+- Rayo concentra el mayor volumen, con 607 pedidos.
+- Mordisco registra 400 pedidos.
+- Teléfono registra 296 pedidos y obtiene el mayor neto medio: 17,73 €.
+- Chamberí es el barrio con mayor demanda: 548 pedidos.
 
-Recomendamos mantener Rayo por su volumen, mantener Teléfono como canal propio y reforzar los repartos en Chamberí.
+## Aplicación interactiva
 
-## App
+La aplicación desarrollada con Streamlit permite:
 
-![Captura de la app](app_captura.png)
+- Filtrar pedidos por plataforma y barrio.
+- Consultar indicadores de rendimiento.
+- Visualizar la evolución semanal de los pedidos.
+- Comparar el importe neto medio por plataforma.
+- Identificar los 10 platos más vendidos, excluyendo bebidas.
+- Consultar tiempos medios históricos de entrega según barrio y lluvia.
 
-Ejecuta la aplicación con:
+![Captura de la aplicación](app_captura.png)
 
-`streamlit run app.py`
+## Recomendaciones de negocio
+
+- Mantener Rayo como principal canal por su volumen de pedidos.
+- Potenciar el canal telefónico por su mayor importe neto medio.
+- Evaluar el refuerzo de las operaciones de reparto en Chamberí.
+
+## Estructura del proyecto
+
+- `app.py`: aplicación interactiva.
+- `domicilio.ipynb`: notebook de análisis.
+- `pedidos_limpios.csv`: conjunto de pedidos procesados.
+- `platos.csv`: datos de productos.
+- `requirements.txt`: dependencias.
+- `app_captura.png`: captura de la aplicación.
+- `README.md`: documentación.
+
+## Instalación y ejecución
+
+```bash
+git clone https://github.com/benialcala1998-dot/domicilio.git
+cd domicilio
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+## Autor
+
+Benito Peña Alcalá
+
+Analista de Datos e Inteligencia Artificial en formación.
+
+- [LinkedIn](https://www.linkedin.com/in/beni-peña-0271ab438/)
+- [GitHub](https://github.com/benialcala1998-dot)
+- [CV online](https://benialcala1998-dot.github.io/CV-online/)
